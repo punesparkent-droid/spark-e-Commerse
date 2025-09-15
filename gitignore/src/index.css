@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Announcement scroll animation */
+@keyframes marquee { 0% { transform: translateX(100%);} 100% { transform: translateX(-100%);} }
+.marquee { display:inline-block; white-space:nowrap; animation:marquee 15s linear infinite; }
+
+/* Your custom styles */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:#f3f4f6; color:#111827; }
+
+/* Cards, buttons etc (you can refine) */
+.center-screen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px; }
+.card { background:#fff; padding:28px; border-radius:12px; box-shadow:0 12px 30px rgba(2,6,23,0.08); max-width:920px; width:100%; text-align:center; }
+.brand-logo { width:120px; height:120px; object-fit:contain; border-radius:8px; margin-bottom:12px; }
+.brand-title { font-size:28px; font-weight:800; margin:6px 0; letter-spacing:.6px; }
+.brand-sub { font-size:16px; color:#374151; margin-bottom:18px; }
+.btn-group { display:flex; flex-direction:column; gap:14px; align-items:center; margin-top:10px; }
+.button { display:inline-block; width:100%; max-width:360px; padding:12px 18px; border-radius:12px; color:#fff; font-weight:700; font-size:16px; border:none; cursor:pointer; box-shadow:0 8px 20px rgba(2,6,23,0.08); transition: transform .14s ease, box-shadow .14s ease, background .14s ease; }
+.button:active{ transform: scale(.997); } .button:focus{ outline:none; box-shadow:0 0 0 4px rgba(37,99,235,0.12); }
+.btn-admin{ background: linear-gradient(90deg,#ef4444,#b91c1c); }
+.btn-wholesaler{ background: linear-gradient(90deg,#2563eb,#1e40af); }
+.btn-customer{ background: linear-gradient(90deg,#16a34a,#166534); }
+.footer{ margin-top:20px; font-size:13px; color:#9ca3af; }
+@media (max-width:640px){ .card{ padding:18px } .brand-title{font-size:22px} }
+
+/* Add this to src/index.css (append) */
+
+/* AUTH UI */
+.auth-screen-wrap {
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  background: linear-gradient(180deg,#f8fafc,#eef2ff);
+}
+
+.auth-card {
+  width:100%;
+  max-width:720px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 18px 40px rgba(2,6,23,0.08);
+  padding:20px;
+  overflow:hidden;
+}
+
+.auth-card.small { max-width:460px; padding:18px; }
+
+.auth-top { display:flex; align-items:center; gap:16px; margin-bottom:10px; }
+.auth-logo { width:78px; height:78px; object-fit:contain; border-radius:10px; background:#fff; box-shadow:0 6px 18px rgba(2,6,23,0.06); padding:6px; }
+.auth-title { margin:0; font-size:18px; font-weight:800; letter-spacing:0.6px; }
+.auth-sub { color:#64748b; font-size:13px; margin-top:4px; }
+
+/* tabs */
+.tab-row { display:flex; gap:8px; margin:10px 0 14px; }
+.tab { flex:1; padding:10px; border-radius:10px; background:#f3f4f6; border:none; font-weight:600; cursor:pointer; }
+.tab.active { background:linear-gradient(90deg,#2563eb,#1e40af); color:#fff; box-shadow:0 10px 24px rgba(37,99,235,0.12); transform:translateY(-2px); }
+
+/* form */
+.auth-form { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+.label { font-size:13px; color:#374151; font-weight:600; text-align:left; }
+.input { padding:12px; border-radius:10px; border:1px solid #e6eefb; background:#ffffff; box-shadow:inset 0 1px 0 rgba(0,0,0,0.02); }
+.phone-row { display:flex; gap:8px; align-items:center; }
+.prefix { background:#f1f5f9; padding:10px 12px; border-radius:10px 0 0 10px; border:1px solid #e6eefb; color:#111827; font-weight:700; }
+
+/* buttons */
+.primary-btn { margin-top:8px; padding:12px 14px; border-radius:12px; background:linear-gradient(90deg,#16a34a,#059669); color:#fff; border:none; font-weight:800; font-size:16px; cursor:pointer; box-shadow:0 12px 30px rgba(5,150,105,0.12); }
+.primary-btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; box-shadow:none; }
+
+.ghost { background:transparent; border:none; color:#2563eb; font-weight:600; cursor:pointer; }
+
+/* error */
+.auth-error { background:#fff4f4; border-left:4px solid #ef4444; padding:10px; color:#b91c1c; border-radius:6px; margin-bottom:10px; text-align:center; }
+
+/* bottom */
+.auth-bottom { display:flex; justify-content:space-between; margin-top:12px; align-items:center; gap:8px; }
+
+/* responsive */
+@media (max-width:640px) {
+  .auth-card { padding:16px; border-radius:12px; }
+  .auth-logo { width:64px; height:64px; }
+  .primary-btn { font-size:15px; padding:12px; }
+}
+
